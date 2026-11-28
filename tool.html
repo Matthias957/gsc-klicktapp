@@ -1,0 +1,45 @@
+<div class="tool-surface">
+  <form id="click-inputs" class="tool-panel">
+    <h2>Välj två CSV-filer</h2>
+    <div class="export-steps">
+      <h3>Så hämtar du filerna i Google Search Console</h3>
+      <ol>
+        <li>Öppna <a href="https://search.google.com/search-console/performance/search-analytics" target="_blank" rel="noopener noreferrer">Resultat för sökresultat</a>, välj din webbplats och öppna fliken <strong>Sidor</strong>.</li>
+        <li>Välj den första perioden. Klicka på <strong>Exportera</strong> uppe till höger och välj <strong>Ladda ned som CSV</strong>.</li>
+        <li>Gör samma sak för den andra perioden. Välj <strong>Sidor.csv</strong> eller <strong>Pages.csv</strong> från respektive nedladdning här nedanför.</li>
+      </ol>
+      <p>Jämför lika långa perioder med samma filter.</p>
+    </div>
+    <div class="tool-grid file-grid">
+      <div><label for="before">Tidigare period</label><input id="before" type="file" accept=".csv,text/csv"></div>
+      <div><label for="after">Senare period</label><input id="after" type="file" accept=".csv,text/csv"></div>
+    </div>
+    <div class="tool-actions">
+      <button type="submit">Jämför perioderna</button>
+      <button class="tool-secondary" id="try-demo" type="button">Prova med exempeldata</button>
+    </div>
+    <p id="click-status" role="status"></p>
+  </form>
+  <section class="tool-panel click-results" id="click-results" aria-labelledby="click-result-title" hidden>
+    <h2 id="click-result-title">Förändring per sida</h2>
+    <dl class="tool-stats click-stats">
+      <div><dt>Klickskillnad för matchade sidor</dt><dd id="click-net"></dd></div>
+      <div><dt>Tapp på sidor som backade</dt><dd id="click-loss"></dd></div>
+      <div><dt>Ökning på sidor som gick framåt</dt><dd id="click-gain"></dd></div>
+      <div><dt>Sidor i båda perioderna</dt><dd id="click-match"></dd></div>
+    </dl>
+    <p>Totalsiffrorna gäller bara sidor som finns i båda exporterna. En sida som saknas kan ha fått klick ändå. Börja med sidorna högst upp och jämför hur exponeringar och CTR ändrades.</p>
+    <div class="tool-actions"><button class="tool-secondary" id="download-click-report" type="button">Spara jämförelsen som CSV</button></div>
+    <div class="tool-table" role="region" aria-label="Jämförelse per sida" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Sida</th><th scope="col">Klick</th><th scope="col">Skillnad</th><th scope="col">Exponeringar</th><th scope="col">CTR</th><th scope="col">Position</th></tr></thead>
+        <tbody id="click-rows"></tbody>
+      </table>
+    </div>
+    <div id="click-pages" class="tool-actions tool-pagination" hidden>
+      <button class="tool-secondary" id="previous-rows" type="button">Föregående</button>
+      <span id="row-range" aria-live="polite"></span>
+      <button class="tool-secondary" id="next-rows" type="button">Nästa</button>
+    </div>
+  </section>
+</div>
